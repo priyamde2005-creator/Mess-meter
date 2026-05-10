@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mess Meter — NIT Warangal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #1a56db;
+  --primary-light: #e8f0fe;
+  --primary-dark: #1043b8;
+  --success: #0f9d58;
+  --success-light: #e6f4ea;
+  --danger: #d93025;
+  --danger-light: #fce8e6;
+  --warning: #f29900;
+  --warning-light: #fef7e0;
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text: #1a202c;
+  --muted: #64748b;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+h1,h2,h3{font-family:'Sora',sans-serif}
+
+/* NAV */
+.nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-logo{width:36px;height:36px;background:var(--primary);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+.nav-title{font-family:'Sora',sans-serif;font-weight:700;font-size:17px;color:var(--text)}
+.nav-sub{font-size:11px;color:var(--muted)}
+.nav-right{display:flex;gap:8px;align-items:center}
+.badge{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.3px}
+.badge-student{background:var(--primary-light);color:var(--primary)}
+.badge-admin{background:var(--warning-light);color:var(--warning)}
+
+/* PAGES */
+.page{display:none;animation:fadeIn .25s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.content{max-width:780px;margin:0 auto;padding:24px 20px}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.card-title{font-family:'Sora',sans-serif;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+
+/* FORMS */
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:6px;letter-spacing:.2px}
+input[type=text],input[type=password],input[type=email],select,textarea{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);background:var(--surface);transition:border .15s,box-shadow .15s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,86,219,.12)}
+textarea{resize:vertical;min-height:80px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* BUTTONS */
+.btn{padding:10px 20px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:7px;border:1px solid transparent;transition:all .15s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-outline{background:transparent;color:var(--text);border-color:var(--border)}
+.btn-outline:hover{background:var(--bg)}
+.btn-danger{background:var(--danger-light);color:var(--danger);border-color:transparent}
+.btn-success{background:var(--success-light);color:var(--success);border-color:transparent}
+.btn-sm{padding:7px 14px;font-size:12px}
+.btn-full{width:100%;justify-content:center}
+.btn-group{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ALERTS */
+.alert{padding:12px 16px;border-radius:8px;font-size:13px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.alert-success{background:var(--success-light);color:var(--success);border:1px solid #b7dfca}
+.alert-danger{background:var(--danger-light);color:var(--danger);border:1px solid #f5c6c2}
+.alert-info{background:var(--primary-light);color:var(--primary);border:1px solid #b3c9f5}
+.alert-hidden{display:none}
+
+/* MEAL SELECTOR */
+.meal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:4px}
+.meal-btn{padding:14px 8px;border:1.5px solid var(--border);border-radius:10px;background:var(--surface);cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);transition:all .15s;text-align:center;line-height:1.5}
+.meal-btn .meal-icon{font-size:22px;display:block;margin-bottom:4px}
+.meal-btn.selected{border-color:var(--primary);background:var(--primary-light);color:var(--primary)}
+.meal-btn:hover:not(.selected){border-color:var(--primary);background:var(--bg)}
+
+/* SLIDERS */
+.slider-group{margin-bottom:14px}
+.slider-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.slider-label{font-size:13px;font-weight:500;color:var(--muted)}
+.slider-meta{display:flex;align-items:center;gap:6px}
+.slider-val{font-size:15px;font-weight:600;color:var(--primary);min-width:20px;text-align:right}
+.stars{color:#f59e0b;font-size:12px;letter-spacing:1px}
+input[type=range]{width:100%;height:5px;border:none;accent-color:var(--primary);cursor:pointer;padding:0}
+
+/* STATS GRID */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;text-align:center;box-shadow:var(--shadow)}
+.stat-val{font-family:'Sora',sans-serif;font-size:28px;font-weight:700;color:var(--text)}
+.stat-label{font-size:12px;color:var(--muted);margin-top:4px;font-weight:500}
+
+/* CHARTS */
+.chart-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:13px}
+.chart-label{min-width:64px;color:var(--muted);font-weight:500}
+.chart-track{flex:1;height:22px;background:var(--bg);border-radius:6px;overflow:hidden;border:1px solid var(--border)}
+.chart-fill{height:100%;border-radius:6px;transition:width .6s cubic-bezier(.4,0,.2,1);background:var(--primary)}
+.chart-fill.green{background:var(--success)}
+.chart-fill.amber{background:var(--warning)}
+.chart-val{min-width:30px;text-align:right;font-weight:600;color:var(--text)}
+
+/* FEEDBACK ITEMS */
+.feedback-item{padding:14px 0;border-bottom:1px solid var(--border)}
+.feedback-item:last-child{border-bottom:none}
+.feedback-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.feedback-who{font-size:14px;font-weight:500}
+.feedback-time{font-size:11px;color:var(--muted)}
+.feedback-meal-tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:600;background:var(--primary-light);color:var(--primary);margin-bottom:6px}
+.feedback-ratings{font-size:12px;color:var(--muted);display:flex;gap:12px;margin-bottom:4px}
+.feedback-comment{font-size:13px;color:var(--text);background:var(--bg);padding:8px 12px;border-radius:8px;margin-top:6px;border-left:3px solid var(--primary)}
+.resolved-badge{padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;background:var(--success-light);color:var(--success)}
+
+/* TABS */
+.tabs{display:flex;gap:0;margin-bottom:20px;border-bottom:2px solid var(--border)}
+.tab{padding:10px 20px;font-size:14px;font-weight:500;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s}
+.tab.active{color:var(--primary);border-bottom-color:var(--primary)}
+.tab:hover:not(.active){color:var(--text)}
+
+/* LOGIN */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#f5f7fa 0%,#e8f0fe 100%)}
+.login-box{width:100%;max-width:440px}
+.login-hero{text-align:center;margin-bottom:28px}
+.login-hero h1{font-size:28px;font-weight:700;color:var(--text);margin-bottom:6px}
+.login-hero p{color:var(--muted);font-size:14px}
+.login-logo{width:64px;height:64px;background:var(--primary);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 16px}
+.divider{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--muted);font-size:12px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.switch-link{color:var(--primary);cursor:pointer;font-weight:500;text-decoration:underline}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty-icon{font-size:40px;margin-bottom:12px}
+.empty p{font-size:14px}
+
+/* TREND BAR */
+.trend-grid{display:flex;gap:6px;align-items:flex-end;height:60px;margin-top:8px}
+.trend-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.trend-bar{width:100%;background:var(--primary);border-radius:4px 4px 0 0;transition:height .5s;min-height:3px}
+.trend-day{font-size:9px;color:var(--muted)}
+
+@media(max-width:560px){
+  .two-col{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .meal-grid{grid-template-columns:repeat(2,1fr)}
+  .content{padding:16px 14px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="page-login" class="page active" style="background:none;min-height:100vh">
+  <div class="login-wrap">
+    <div class="login-box">
+      <div class="login-hero">
+        <div class="login-logo">🍽️</div>
+        <h1>Mess Meter</h1>
+        <p>NIT Warangal — Mess Feedback System</p>
+      </div>
+
+      <!-- Student login -->
+      <div id="form-student" class="card">
+        <div class="card-title" style="margin-bottom:16px">🎓 Student Login</div>
+        <div id="login-alert" class="alert alert-hidden"></div>
+        <div class="form-group"><label class="form-label">Roll Number</label><input type="text" id="login-roll" placeholder="e.g. 23CSB0A02"></div>
+        <div class="form-group"><label class="form-label">Password</label><input type="password" id="login-pass" placeholder="Your password"></div>
+        <button class="btn btn-primary btn-full" onclick="doLogin()">Sign In →</button>
+        <div class="divider">or</div>
+        <button class="btn btn-outline btn-full btn-sm" onclick="demoLogin()">⚡ Use Demo Account</button>
+        <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:12px">No account? <span class="switch-link" onclick="switchForm('register')">Register here</span></p>
+      </div>
+
+      <!-- Register -->
+      <div id="form-register" class="card" style="display:none">
+        <div class="card-title" style="margin-bottom:16px">📝 Create Account</div>
+        <div id="reg-alert" class="alert alert-hidden"></div>
+        <div class="two-col">
+          <div class="form-group"><label class="form-label">Full Name *</label><input type="text" id="reg-name" placeholder="Priyam De"></div>
+          <div class="form-group"><label class="form-label">Roll Number *</label><input type="text" id="reg-roll" placeholder="23CSB0A02"></div>
+        </div>
+        <div class="two-col">
+          <div class="form-group"><label class="form-label">Branch</label><input type="text" id="reg-branch" placeholder="CSE"></div>
+          <div class="form-group"><label class="form-label">Hostel</label><input type="text" id="reg-hostel" placeholder="Himalaya"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email</label><input type="email" id="reg-email" placeholder="you@student.nitw.ac.in"></div>
+        <div class="form-group"><label class="form-label">Password *</label><input type="password" id="reg-pass" placeholder="Min 6 characters"></div>
+        <button class="btn btn-primary btn-full" onclick="doRegister()">Create Account →</button>
+        <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:12px">Already registered? <span class="switch-link" onclick="switchForm('student')">Sign in</span></p>
+      </div>
+
+      <!-- Admin login -->
+      <div class="card" style="margin-top:12px">
+        <div class="card-title" style="margin-bottom:14px;font-size:13px">🔐 Admin Login</div>
+        <div class="form-group"><label class="form-label">Admin Password</label><input type="password" id="admin-pass" placeholder="Enter admin password"></div>
+        <button class="btn btn-outline btn-full btn-sm" onclick="doAdminLogin()">Admin Sign In</button>
+        <p style="font-size:11px;color:var(--muted);margin-top:8px">Demo password: <code>admin123</code></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STUDENT PAGE ===== -->
+<div id="page-student" class="page">
+  <nav class="nav">
+    <div class="nav-brand">
+      <div class="nav-logo">🍽️</div>
+      <div>
+        <div class="nav-title">Mess Meter</div>
+        <div class="nav-sub" id="student-sub">NIT Warangal</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <span class="badge badge-student" id="student-roll-badge"></span>
+      <button class="btn btn-outline btn-sm" onclick="signOut()">Sign Out</button>
+    </div>
+  </nav>
+  <div class="content">
+    <div class="tabs">
+      <div class="tab active" onclick="sTab('submit')">Submit Feedback</div>
+      <div class="tab" onclick="sTab('history')">My History</div>
+      <div class="tab" onclick="sTab('recent')">Recent</div>
+    </div>
+
+    <!-- Submit Tab -->
+    <div id="stab-submit">
+      <div class="card">
+        <div class="card-header"><div class="card-title">⭐ Rate Today's Meal</div></div>
+        <div id="fb-alert" class="alert alert-hidden"></div>
+        <div class="form-group">
+          <label class="form-label">Select Meal</label>
+          <div class="meal-grid">
+            <div class="meal-btn selected" onclick="pickMeal(this,'Breakfast')"><span class="meal-icon">🌅</span>Breakfast</div>
+            <div class="meal-btn" onclick="pickMeal(this,'Lunch')"><span class="meal-icon">☀️</span>Lunch</div>
+            <div class="meal-btn" onclick="pickMeal(this,'Snacks')"><span class="meal-icon">🫖</span>Snacks</div>
+            <div class="meal-btn" onclick="pickMeal(this,'Dinner')"><span class="meal-icon">🌙</span>Dinner</div>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header"><span class="slider-label">Taste</span><div class="slider-meta"><span class="stars" id="stars-taste">★★★☆☆</span><span class="slider-val" id="val-taste">3</span></div></div>
+          <input type="range" min="1" max="5" value="3" step="1" id="sl-taste" oninput="updateSlider('taste')">
+        </div>
+        <div class="slider-group">
+          <div class="slider-header"><span class="slider-label">Hygiene</span><div class="slider-meta"><span class="stars" id="stars-hygiene">★★★☆☆</span><span class="slider-val" id="val-hygiene">3</span></div></div>
+          <input type="range" min="1" max="5" value="3" step="1" id="sl-hygiene" oninput="updateSlider('hygiene')">
+        </div>
+        <div class="slider-group">
+          <div class="slider-header"><span class="slider-label">Quantity</span><div class="slider-meta"><span class="stars" id="stars-quantity">★★★☆☆</span><span class="slider-val" id="val-quantity">3</span></div></div>
+          <input type="range" min="1" max="5" value="3" step="1" id="sl-quantity" oninput="updateSlider('quantity')">
+        </div>
+
+        <div class="form-group" style="margin-top:8px">
+          <label class="form-label">Comments / Suggestions</label>
+          <textarea id="fb-comment" placeholder="Any complaints, suggestions, or appreciation..."></textarea>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="submitFeedback()">Submit Feedback →</button>
+          <button class="btn btn-outline" onclick="clearFeedbackForm()">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- History Tab -->
+    <div id="stab-history" style="display:none">
+      <div class="card">
+        <div class="card-header"><div class="card-title">📋 My Feedback History</div></div>
+        <div id="my-history-list"><div class="empty"><div class="empty-icon">📭</div><p>No feedback yet</p></div></div>
+      </div>
+    </div>
+
+    <!-- Recent Tab -->
+    <div id="stab-recent" style="display:none">
+      <div class="card">
+        <div class="card-header"><div class="card-title">🕐 Recent Feedback</div></div>
+        <div id="recent-list"><div class="empty"><div class="empty-icon">📭</div><p>Loading...</p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN PAGE ===== -->
+<div id="page-admin" class="page">
+  <nav class="nav">
+    <div class="nav-brand">
+      <div class="nav-logo">📊</div>
+      <div>
+        <div class="nav-title">Admin Dashboard</div>
+        <div class="nav-sub">Mess Meter Analytics</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <span class="badge badge-admin">Admin</span>
+      <button class="btn btn-outline btn-sm" onclick="refreshAdmin()">↻ Refresh</button>
+      <button class="btn btn-outline btn-sm" onclick="signOut()">Sign Out</button>
+    </div>
+  </nav>
+  <div class="content">
+    <div class="tabs">
+      <div class="tab active" onclick="aTab('overview')">Overview</div>
+      <div class="tab" onclick="aTab('submissions')">Submissions</div>
+      <div class="tab" onclick="aTab('students')">Students</div>
+    </div>
+
+    <!-- Overview Tab -->
+    <div id="atab-overview">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-val" id="a-total">—</div><div class="stat-label">Total Submissions</div></div>
+        <div class="stat-card"><div class="stat-val" id="a-today">—</div><div class="stat-label">Today</div></div>
+        <div class="stat-card"><div class="stat-val" id="a-students">—</div><div class="stat-label">Registered Students</div></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:16px">📊 Average Ratings</div>
+          <div class="chart-row"><div class="chart-label">Taste</div><div class="chart-track"><div class="chart-fill" id="cf-taste" style="width:0%"></div></div><div class="chart-val" id="cv-taste">—</div></div>
+          <div class="chart-row"><div class="chart-label">Hygiene</div><div class="chart-track"><div class="chart-fill green" id="cf-hygiene" style="width:0%"></div></div><div class="chart-val" id="cv-hygiene">—</div></div>
+          <div class="chart-row"><div class="chart-label">Quantity</div><div class="chart-track"><div class="chart-fill amber" id="cf-quantity" style="width:0%"></div></div><div class="chart-val" id="cv-quantity">—</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:16px">🍽️ Meal Breakdown</div>
+          <div id="meal-chart"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📈 7-Day Trend</div>
+        </div>
+        <div id="trend-chart" class="trend-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">⚙️ Actions</div>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-success" id="export-btn" href="/api/admin/export" target="_blank">⬇ Export JSON</a>
+          <button class="btn btn-danger" onclick="clearAllFeedback()">🗑 Clear All Feedback</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submissions Tab -->
+    <div id="atab-submissions" style="display:none">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📋 All Submissions</div>
+          <div style="display:flex;gap:8px">
+            <select id="filter-meal" onchange="loadSubmissions()" style="width:auto;padding:7px 10px;font-size:12px">
+              <option value="">All Meals</option>
+              <option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option>
+            </select>
+            <input type="date" id="filter-date" onchange="loadSubmissions()" style="padding:7px 10px;font-size:12px;width:auto">
+          </div>
+        </div>
+        <div id="submissions-list"></div>
+        <div style="display:flex;gap:8px;margin-top:14px;justify-content:center" id="pagination"></div>
+      </div>
+    </div>
+
+    <!-- Students Tab -->
+    <div id="atab-students" style="display:none">
+      <div class="card">
+        <div class="card-header"><div class="card-title">👥 Registered Students</div></div>
+        <div id="students-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = '/api';
+let token = localStorage.getItem('mm_token');
+let currentUser = JSON.parse(localStorage.getItem('mm_user') || 'null');
+let selectedMeal = 'Breakfast';
+let currentPage = 1;
+
+// ── AUTH ──
+async function doLogin() {
+  const roll = v('login-roll'), pass = v('login-pass');
+  if (!roll || !pass) return showAlert('login-alert', 'Roll number and password required', 'danger');
+  const res = await api('POST', '/auth/login', { roll, password: pass });
+  if (res.success) saveSession(res);
+  else showAlert('login-alert', res.message, 'danger');
+}
+
+async function doRegister() {
+  const name = v('reg-name'), roll = v('reg-roll'), pass = v('reg-pass');
+  if (!name || !roll || !pass) return showAlert('reg-alert', 'Name, roll number and password are required', 'danger');
+  const res = await api('POST', '/auth/register', { name, roll, password: pass, email: v('reg-email'), hostel: v('reg-hostel'), branch: v('reg-branch') });
+  if (res.success) saveSession(res);
+  else showAlert('reg-alert', res.message, 'danger');
+}
+
+async function demoLogin() {
+  // Register demo if not exists, then login
+  await api('POST', '/auth/register', { name: 'Priyam De', roll: '23CSB0A02', password: 'demo1234', branch: 'CSE', hostel: 'Himalaya' });
+  const res = await api('POST', '/auth/login', { roll: '23CSB0A02', password: 'demo1234' });
+  if (res.success) saveSession(res);
+  else showAlert('login-alert', res.message, 'danger');
+}
+
+async function doAdminLogin() {
+  const pass = v('admin-pass');
+  if (!pass) return showAlert('login-alert', 'Admin password required', 'danger');
+  const res = await api('POST', '/auth/admin-login', { password: pass });
+  if (res.success) { saveSession(res, true); }
+  else showAlert('login-alert', res.message, 'danger');
+}
+
+function saveSession(res, admin = false) {
+  token = res.token;
+  currentUser = res.user;
+  localStorage.setItem('mm_token', token);
+  localStorage.setItem('mm_user', JSON.stringify(currentUser));
+  if (currentUser.role === 'admin') goAdmin();
+  else goStudent();
+}
+
+function signOut() {
+  token = null; currentUser = null;
+  localStorage.removeItem('mm_token');
+  localStorage.removeItem('mm_user');
+  showPage('login');
+}
+
+function goStudent() {
+  el('student-sub').textContent = 'Welcome, ' + currentUser.name;
+  el('student-roll-badge').textContent = currentUser.roll;
+  showPage('student');
+}
+
+function goAdmin() {
+  showPage('admin');
+  refreshAdmin();
+}
+
+// ── FEEDBACK ──
+function pickMeal(btn, meal) {
+  document.querySelectorAll('.meal-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedMeal = meal;
+}
+
+function updateSlider(type) {
+  const val = parseInt(el('sl-' + type).value);
+  el('val-' + type).textContent = val;
+  el('stars-' + type).textContent = '★'.repeat(val) + '☆'.repeat(5 - val);
+}
+
+function clearFeedbackForm() {
+  ['taste','hygiene','quantity'].forEach(t => { el('sl-'+t).value = 3; updateSlider(t); });
+  el('fb-comment').value = '';
+  document.querySelectorAll('.meal-btn').forEach((b,i) => b.classList.toggle('selected', i === 0));
+  selectedMeal = 'Breakfast';
+}
+
+async function submitFeedback() {
+  const taste = el('sl-taste').value, hygiene = el('sl-hygiene').value, quantity = el('sl-quantity').value;
+  const comment = el('fb-comment').value.trim();
+  const res = await api('POST', '/feedback', { meal: selectedMeal, taste, hygiene, quantity, comment });
+  if (res.success) {
+    showAlert('fb-alert', '✅ ' + res.message, 'success');
+    clearFeedbackForm();
+  } else showAlert('fb-alert', res.message, 'danger');
+}
+
+async function loadMyHistory() {
+  const res = await api('GET', '/feedback/my');
+  const list = el('my-history-list');
+  if (!res.success || !res.feedbacks.length) { list.innerHTML = '<div class="empty"><div class="empty-icon">📭</div><p>No feedback submitted yet</p></div>'; return; }
+  list.innerHTML = res.feedbacks.map(f => feedbackHTML(f)).join('');
+}
+
+async function loadRecent() {
+  const res = await api('GET', '/feedback/recent');
+  const list = el('recent-list');
+  if (!res.success || !res.feedbacks.length) { list.innerHTML = '<div class="empty"><div class="empty-icon">📭</div><p>No feedback yet</p></div>'; return; }
+  list.innerHTML = res.feedbacks.map(f => feedbackHTML(f)).join('');
+}
+
+// ── ADMIN ──
+async function refreshAdmin() {
+  const res = await api('GET', '/admin/stats');
+  if (!res.success) return;
+  const s = res.stats;
+  el('a-total').textContent = s.totalFeedback;
+  el('a-today').textContent = s.todayFeedback;
+  el('a-students').textContent = s.totalStudents;
+
+  // Rating bars
+  ['taste','hygiene','quantity'].forEach(t => {
+    const key = 'avg' + t.charAt(0).toUpperCase() + t.slice(1);
+    const v = parseFloat(s[key]) || 0;
+    el('cf-'+t).style.width = (v / 5 * 100).toFixed(0) + '%';
+    el('cv-'+t).textContent = v.toFixed(1);
+  });
+
+  // Meal breakdown
+  const meals = ['Breakfast','Lunch','Snacks','Dinner'];
+  const colors = ['var(--primary)','var(--success)','var(--warning)','#8b5cf6'];
+  el('meal-chart').innerHTML = meals.map((m, i) => {
+    const d = s.mealBreakdown.find(x => x._id === m) || { count: 0 };
+    const pct = s.totalFeedback ? Math.round(d.count / s.totalFeedback * 100) : 0;
+    return `<div class="chart-row"><div class="chart-label" style="font-size:12px">${m}</div><div class="chart-track"><div class="chart-fill" style="width:${pct}%;background:${colors[i]}"></div></div><div class="chart-val">${d.count}</div></div>`;
+  }).join('');
+
+  // Trend chart
+  const maxCount = Math.max(...(s.trend.map(t => t.count)), 1);
+  el('trend-chart').innerHTML = s.trend.length ? s.trend.map(t => {
+    const h = Math.max(8, Math.round(t.count / maxCount * 56));
+    const day = new Date(t._id).toLocaleDateString('en',{weekday:'short'});
+    return `<div class="trend-bar-wrap"><div class="trend-bar" style="height:${h}px" title="${t.count} feedbacks"></div><div class="trend-day">${day}</div></div>`;
+  }).join('') : '<div style="color:var(--muted);font-size:13px;padding:8px">No trend data yet</div>';
+
+  // Update export link with auth
+  el('export-btn').onclick = (e) => { e.preventDefault(); exportFeedback(); };
+}
+
+async function loadSubmissions() {
+  const meal = el('filter-meal').value;
+  const date = el('filter-date').value;
+  let url = `/admin/feedbacks?page=${currentPage}&limit=15`;
+  if (meal) url += `&meal=${meal}`;
+  if (date) url += `&date=${date}`;
+  const res = await api('GET', url);
+  if (!res.success) return;
+  const list = el('submissions-list');
+  if (!res.feedbacks.length) { list.innerHTML = '<div class="empty"><div class="empty-icon">📭</div><p>No submissions found</p></div>'; el('pagination').innerHTML=''; return; }
+  list.innerHTML = res.feedbacks.map(f => `
+    <div class="feedback-item">
+      <div class="feedback-top">
+        <div>
+          <div class="feedback-who">${esc(f.studentName)} <span style="color:var(--muted);font-weight:400">${esc(f.studentRoll)}</span></div>
+          <span class="feedback-meal-tag">${f.meal}</span>
+          ${f.isResolved ? '<span class="resolved-badge" style="margin-left:6px">✓ Resolved</span>' : ''}
+        </div>
+        <div style="text-align:right">
+          <div class="feedback-time">${new Date(f.createdAt).toLocaleString()}</div>
+          ${!f.isResolved ? `<button class="btn btn-sm btn-success" style="margin-top:4px" onclick="resolve('${f._id}')">✓ Resolve</button>` : ''}
+        </div>
+      </div>
+      <div class="feedback-ratings">
+        <span>Taste: ${'★'.repeat(f.ratings.taste)}${'☆'.repeat(5-f.ratings.taste)}</span>
+        <span>Hygiene: ${'★'.repeat(f.ratings.hygiene)}${'☆'.repeat(5-f.ratings.hygiene)}</span>
+        <span>Quantity: ${'★'.repeat(f.ratings.quantity)}${'☆'.repeat(5-f.ratings.quantity)}</span>
+      </div>
+      ${f.comment ? `<div class="feedback-comment">${esc(f.comment)}</div>` : ''}
+      ${f.adminNote ? `<div style="font-size:12px;color:var(--success);margin-top:6px">Admin note: ${esc(f.adminNote)}</div>` : ''}
+    </div>`).join('');
+
+  // Pagination
+  const totalPages = Math.ceil(res.total / 15);
+  el('pagination').innerHTML = totalPages > 1 ? Array.from({length:totalPages},(_,i)=>
+    `<button class="btn btn-sm ${i+1===currentPage?'btn-primary':'btn-outline'}" onclick="goPage(${i+1})">${i+1}</button>`
+  ).join('') : '';
+}
+
+function goPage(p) { currentPage = p; loadSubmissions(); }
+
+async function loadStudents() {
+  const res = await api('GET', '/admin/students');
+  if (!res.success) return;
+  const list = el('students-list');
+  if (!res.students.length) { list.innerHTML = '<div class="empty"><div class="empty-icon">👥</div><p>No students registered yet</p></div>'; return; }
+  list.innerHTML = res.students.map(s => `
+    <div class="feedback-item">
+      <div class="feedback-top">
+        <div>
+          <div class="feedback-who">${esc(s.name)}</div>
+          <div style="font-size:12px;color:var(--muted)">${esc(s.roll)} ${s.branch ? '· '+esc(s.branch) : ''} ${s.hostel ? '· '+esc(s.hostel) : ''}</div>
+        </div>
+        <div class="feedback-time">${new Date(s.createdAt).toLocaleDateString()}</div>
+      </div>
+    </div>`).join('');
+}
+
+async function resolve(id) {
+  const note = prompt('Add admin note (optional):') || '';
+  const res = await api('PATCH', `/admin/feedbacks/${id}/resolve`, { note });
+  if (res.success) loadSubmissions();
+}
+
+async function clearAllFeedback() {
+  if (!confirm('Delete ALL feedback? This cannot be undone.')) return;
+  const res = await api('DELETE', '/admin/feedbacks');
+  if (res.success) { alert('All feedback cleared.'); refreshAdmin(); }
+}
+
+async function exportFeedback() {
+  const res = await fetch(`${API}/admin/export`, { headers: { Authorization: 'Bearer ' + token } });
+  const blob = await res.blob();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mess_feedback.json'; a.click();
+}
+
+// ── TABS ──
+function sTab(t) {
+  ['submit','history','recent'].forEach((tab, i) => {
+    el('stab-'+tab).style.display = tab === t ? 'block' : 'none';
+    document.querySelectorAll('#page-student .tab')[i].classList.toggle('active', tab === t);
+  });
+  if (t === 'history') loadMyHistory();
+  if (t === 'recent') loadRecent();
+}
+
+function aTab(t) {
+  ['overview','submissions','students'].forEach((tab, i) => {
+    el('atab-'+tab).style.display = tab === t ? 'block' : 'none';
+    document.querySelectorAll('#page-admin .tab')[i].classList.toggle('active', tab === t);
+  });
+  if (t === 'submissions') loadSubmissions();
+  if (t === 'students') loadStudents();
+}
+
+// ── HELPERS ──
+async function api(method, path, body) {
+  try {
+    const opts = { method, headers: { 'Content-Type': 'application/json' } };
+    if (token) opts.headers['Authorization'] = 'Bearer ' + token;
+    if (body) opts.body = JSON.stringify(body);
+    const res = await fetch(API + path, opts);
+    return await res.json();
+  } catch { return { success: false, message: 'Network error. Is the server running?' }; }
+}
+
+function feedbackHTML(f) {
+  return `<div class="feedback-item">
+    <div class="feedback-top">
+      <div>
+        <div class="feedback-who">${esc(f.studentName || 'Anonymous')}</div>
+        <span class="feedback-meal-tag">${f.meal}</span>
+      </div>
+      <div class="feedback-time">${new Date(f.createdAt).toLocaleString()}</div>
+    </div>
+    <div class="feedback-ratings">
+      <span>Taste: ${'★'.repeat(f.ratings.taste)}</span>
+      <span>Hygiene: ${'★'.repeat(f.ratings.hygiene)}</span>
+      <span>Quantity: ${'★'.repeat(f.ratings.quantity)}</span>
+    </div>
+    ${f.comment ? `<div class="feedback-comment">${esc(f.comment)}</div>` : ''}
+  </div>`;
+}
+
+function showAlert(id, msg, type) {
+  const a = el(id);
+  a.className = `alert alert-${type}`;
+  a.textContent = msg;
+  a.style.display = 'flex';
+  setTimeout(() => { a.style.display = 'none'; }, 4000);
+}
+
+function showPage(p) {
+  document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+  el('page-' + p).classList.add('active');
+}
+
+function switchForm(f) {
+  el('form-student').style.display = f === 'student' ? 'block' : 'none';
+  el('form-register').style.display = f === 'register' ? 'block' : '  none';
+}
+
+function el(id) { return document.getElementById(id); }
+function v(id) { return el(id).value.trim(); }
+function esc(s) { return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+// ── INIT ──
+window.onload = () => {
+  ['taste','hygiene','quantity'].forEach(t => updateSlider(t));
+  if (token && currentUser) {
+    if (currentUser.role === 'admin') goAdmin();
+    else goStudent();
+  }
+};
+</script>
+</body>
+</html>
