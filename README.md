@@ -1,11 +1,11 @@
-# 🍽️ Mess Meter — Feedback System
+# Mess Meter — Feedback System
 **NIT Warangal | Full Stack Project | Node.js + MongoDB + Vanilla JS**
 
 A production-grade mess feedback system built for the Infosys Summer Internship 2026.
 
 ---
 
-## 🚀 Tech Stack
+##  Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
@@ -17,7 +17,7 @@ A production-grade mess feedback system built for the Infosys Summer Internship 
 
 ---
 
-## ✅ Features
+##  Features
 
 ### Student
 - Register & Login with JWT auth
@@ -49,7 +49,7 @@ A production-grade mess feedback system built for the Infosys Summer Internship 
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 mess-meter/
@@ -73,7 +73,7 @@ mess-meter/
 
 ---
 
-## ⚙️ Setup & Run
+##  Setup & Run
 
 ### Prerequisites
 - Node.js (v16+)
@@ -112,7 +112,7 @@ http://localhost:5000
 
 ---
 
-## 🔑 Demo Credentials
+##  Demo Credentials
 
 | Role | Roll / Pass |
 |------|------------|
@@ -121,7 +121,7 @@ http://localhost:5000
 
 ---
 
-## 📡 API Endpoints
+##  API Endpoints
 
 | Method | Route | Auth | Description |
 |--------|-------|------|-------------|
@@ -141,7 +141,7 @@ http://localhost:5000
 
 ---
 
-## 🌐 Deployment
+##  Deployment
 
 ### Deploy to Render (Free)
 1. Push to GitHub
@@ -158,6 +158,6 @@ http://localhost:5000
 
 ---
 
-## 👨‍💻 Author
+##  Author
 **Priyam De** | 23CSB0A02 | NIT Warangal
 Built for Infosys Summer Internship 2026
